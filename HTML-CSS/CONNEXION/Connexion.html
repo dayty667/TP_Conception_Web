@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusConnect – Connexion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-carte { max-width: 480px; }
+    .choix-role { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .role-btn {
+      border: 1px solid #D9D3F0; background: #fff; color: var(--texte);
+      padding: 12px; border-radius: 18px; font-weight: 600; text-align: center;
+      transition: all .15s;
+    }
+    .role-btn:hover { background: var(--violet-clair); }
+    .role-btn.actif { background: var(--violet); color: #fff; border-color: var(--violet); }
+    .onglets-auth { display: flex; gap: 8px; background: #F6F4FF; padding: 6px; border-radius: 999px; margin-bottom: 20px; }
+    .onglets-auth button { flex: 1; border: 0; background: none; padding: 8px 14px; border-radius: 999px; font-weight: 600; color: var(--gris); }
+    .onglets-auth button.actif { background: #fff; color: var(--violet); box-shadow: 0 2px 10px rgba(27, 27, 47, .08); }
+    .alerte-err { background: #FDECEE; color: var(--rouge); padding: 10px 14px; border-radius: 14px; font-size: .9rem; margin-bottom: 14px; }
+    .alerte-err[hidden] { display: none; }
+    .lien-retour { text-align: center; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <header class="entete">
+    <nav class="barre glass" aria-label="Navigation principale">
+      <a class="logo" href="connexion.html">Campus<span>Connect</span></a>
+      <div class="liens" style="justify-content:flex-end">
+        <span style="font-size:.9rem; color:var(--gris); padding:8px 12px;">Stages, alternances &amp; jobs étudiants</span>
+      </div>
+    </nav>
+    <h1 id="titre-auth">Bienvenue</h1>
+    <p class="sous-titre" id="sous-titre-auth">Connecte-toi à ton espace CampusConnect</p>
+  </header>
+
+  <main class="carte-principale auth-carte">
+    <!-- Bascule Connexion / Inscription -->
+    <div class="onglets-auth" role="tablist">
+      <button type="button" id="tab-connexion" class="actif" onclick="basculerMode('connexion')">Se connecter</button>
+      <button type="button" id="tab-inscription" onclick="basculerMode('inscription')">Créer un compte</button>
+    </div>
+
+    <!-- Choix du rôle -->
+    <label style="margin-bottom:6px">Je suis :</label>
+    <div class="choix-role">
+      <button type="button" class="role-btn actif" id="role-etudiant" onclick="choisirRole('etudiant')">Étudiant</button>
+      <button type="button" class="role-btn" id="role-entreprise" onclick="choisirRole('entreprise')">Entreprise</button>
+    </div>
+
+    <div class="alerte-err" id="erreur-auth" role="alert" hidden></div>
+
+    <!-- Formulaire de connexion -->
+    <form id="form-connexion" class="formulaire" onsubmit="return traiterConnexion(event)">
+      <label>Adresse e-mail
+        <input type="email" name="email" autocomplete="email" placeholder="exemple@domaine.fr" required>
+      </label>
+      <label>Mot de passe
+        <input type="password" name="mdp" autocomplete="current-password" required>
+      </label>
+      <button class="btn" style="width:100%; margin-top:6px">Se connecter</button>
+      <div class="lien-retour">
+        <button type="button" class="btn-lien" onclick="modalMotDePasseOublie()">Mot de passe oublié ?</button>
+      </div>
+    </form>
+
+    <!-- Formulaire d'inscription -->
+    <form id="form-inscription" class="formulaire" hidden onsubmit="return traiterInscription(event)">
+      <div id="champs-etudiant" class="deux">
+        <label>Prénom <input type="text" name="prenom" id="inp-prenom" required></label>
+        <label>Nom <input type="text" name="nom" id="inp-nom" required></label>
+      </div>
+      <div id="champs-entreprise" hidden>
+        <label>Nom de l'entreprise <input type="text" name="nom_entreprise" id="inp-entreprise"></label>
+      </div>
+      <label>Adresse e-mail
+        <input type="email" name="email" autocomplete="email" placeholder="exemple@domaine.fr" required>
+      </label>
+      <label>Mot de passe (8 caractères minimum)
+        <input type="password" name="mdp" minlength="8" autocomplete="new-password" required>
+      </label>
+      <label>Confirmer le mot de passe
+        <input type="password" name="mdp2" minlength="8" autocomplete="new-password" required>
+      </label>
+      <button class="btn" style="width:100%; margin-top:6px">Créer mon compte</button>
+    </form>
+  </main>
+
+  <div class="modale" id="modale" hidden>
+    <div class="boite" id="boite" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <script src="donnees.js"></script>
+  <script src="connexion.js"></script>
+</body>
+</html>

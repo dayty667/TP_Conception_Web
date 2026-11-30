@@ -1,0 +1,106 @@
+/* style.css – thème inspiré de Sitew. Change les couleurs dans :root pour changer tout le thème. */
+:root {
+  --lavande: #C9B8FF; --rose: #FFB3C7; --peche: #FFC9A3;
+  --violet: #6C47FF; --violet-clair: #EFEAFF;
+  --texte: #1B1B2F; --gris: #5F5F78;
+  --vert: #1E9E6F; --rouge: #D93B45; --orange: #C77700; --bleu: #2F6BDB;
+  --rayon: 28px; --ombre: 0 10px 40px rgba(108, 71, 255, .15);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Poppins', system-ui, sans-serif; color: var(--texte); background: #F6F4FF; line-height: 1.5; }
+h1, h2, h3 { margin: 0; }
+h2 { font-size: 1.2rem; margin: 28px 0 12px; }
+h3 { font-size: 1rem; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+small { color: var(--gris); }
+
+/* En-tête en dégradé */
+.entete { background: linear-gradient(120deg, var(--lavande), var(--rose) 55%, var(--peche)); padding: 16px 16px 120px; text-align: center; color: #fff; text-shadow: 0 2px 14px rgba(27, 27, 47, .35); }
+.entete h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); margin-top: 48px; }
+.sous-titre { margin: 4px 0 0; font-weight: 500; }
+
+/* Barre de navigation (effet verre) */
+.glass { background: rgba(255, 255, 255, .5); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, .7); }
+.barre { display: flex; align-items: center; gap: 12px; max-width: 1100px; margin: 0 auto; padding: 8px 14px; border-radius: 999px; color: var(--texte); text-shadow: none; }
+.logo { font-weight: 700; color: var(--texte); text-decoration: none; }
+.logo span { color: var(--violet); }
+.liens { display: flex; gap: 4px; flex: 1; overflow-x: auto; }
+.liens button { border: 0; background: none; padding: 8px 14px; border-radius: 999px; white-space: nowrap; color: var(--texte); }
+.liens button:hover { background: rgba(255, 255, 255, .8); }
+.liens button.actif { background: var(--violet); color: #fff; }
+.compte { position: relative; }
+#btn-compte { border: 0; background: none; padding: 0; }
+.avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--violet); color: #fff; font-weight: 700; text-shadow: none; }
+.menu { position: absolute; right: 0; top: 50px; width: 220px; padding: 8px; border-radius: 20px; background: #fff; box-shadow: var(--ombre); text-align: left; z-index: 20; }
+.menu button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 10px 12px; border-radius: 12px; color: var(--texte); }
+.menu button:hover { background: var(--violet-clair); }
+
+/* Grande carte blanche qui chevauche le dégradé */
+.carte-principale { background: #fff; max-width: 1100px; margin: -80px auto 40px; border-radius: var(--rayon); box-shadow: var(--ombre); padding: 32px; min-height: 300px; }
+
+/* Cartes et grille */
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+.carte { background: #fff; border: 1px solid #EEEAFB; border-radius: 24px; padding: 20px; box-shadow: 0 6px 24px rgba(27, 27, 47, .07); }
+.stat b { display: block; font-size: 2.4rem; line-height: 1.1; color: var(--violet); }
+.carte p { margin: 8px 0; color: var(--gris); }
+.vide { color: var(--gris); }
+
+/* Boutons en pilule */
+.btn { border: 0; background: var(--violet); color: #fff; padding: 10px 22px; border-radius: 999px; font-weight: 600; transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(108, 71, 255, .35); }
+.btn.clair { background: var(--violet-clair); color: var(--violet); }
+.btn.danger { background: #FDECEE; color: var(--rouge); }
+.btn.petit { padding: 6px 14px; font-size: .85rem; }
+.btn-lien { background: none; border: 0; color: var(--gris); text-decoration: underline; margin-top: 12px; }
+
+/* Badges (type d'offre) et pastilles (statuts) */
+.badge { display: inline-block; padding: 2px 12px; border-radius: 999px; color: #fff; font-size: .8rem; font-weight: 600; }
+.pastille { display: inline-block; padding: 2px 12px; border-radius: 999px; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.en_attente, .a_confirmer { background: #FFF1D6; color: var(--orange); }
+.analyse, .reporte { background: #E3EDFF; color: var(--bleu); }
+.acceptee, .confirme { background: #DDF5EA; color: var(--vert); }
+.refusee { background: #FDECEE; color: var(--rouge); }
+
+/* Lignes de liste */
+.ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 0; border-bottom: 1px solid #EEEAFB; }
+.ligne > div:first-child { flex: 1; min-width: 200px; }
+.ligne .avatar { flex: none; }
+
+/* Formulaires */
+label { display: block; font-weight: 500; font-size: .9rem; margin-bottom: 12px; }
+input, select, textarea { display: block; width: 100%; margin-top: 4px; padding: 10px 14px; border: 1px solid #D9D3F0; border-radius: 14px; font: inherit; background: #fff; color: var(--texte); }
+input[type=color] { height: 42px; padding: 4px; }
+input[type=checkbox] { display: inline-block; width: auto; margin: 0 8px 0 0; }
+.formulaire { margin-bottom: 8px; }
+.deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.filtres { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; }
+.filtres label { flex: 1; min-width: 160px; margin: 0; }
+.filtres .coche { align-self: end; padding-bottom: 10px; }
+
+/* Interrupteurs (paramètres) */
+.interrupteur { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #EEEAFB; margin: 0; }
+.interrupteur input { appearance: none; width: 46px; height: 26px; margin: 0; padding: 0; border: 0; border-radius: 999px; background: #CFC8E8; position: relative; transition: background .2s; }
+.interrupteur input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.interrupteur input:checked { background: var(--violet); }
+.interrupteur input:checked::after { transform: translateX(20px); }
+
+/* Publications (fil façon LinkedIn) */
+.post { max-width: 640px; margin: 0 auto 20px; }
+.post img { width: 100%; border-radius: 16px; margin: 8px 0; }
+.post-tete { display: flex; align-items: center; gap: 10px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.commentaire { background: #F6F4FF; border-radius: 12px; padding: 6px 12px; margin-top: 6px; font-size: .9rem; }
+
+/* Fenêtre modale */
+.modale { position: fixed; inset: 0; background: rgba(27, 27, 47, .45); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 16px; z-index: 50; }
+.modale[hidden] { display: none; }
+.boite { background: #fff; border-radius: var(--rayon); padding: 28px; width: min(480px, 100%); max-height: 90vh; overflow: auto; }
+.boite h2 { margin-top: 0; }
+
+@media (max-width: 700px) {
+  .carte-principale { padding: 20px; margin-inline: 12px; }
+  .barre { border-radius: 24px; flex-wrap: wrap; }
+  .liens { order: 3; flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
