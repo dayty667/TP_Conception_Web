@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusConnect – Connexion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="connexion.css">
+</head>
+<body>
+  <header class="entete">
+    <h1>CampusConnect</h1>
+    <p class="sous-titre">Stages, alternances et jobs : étudiants et entreprises se rencontrent ici</p>
+  </header>
+
+  <main class="carte-principale etroite">
+    <div id="config-alerte" class="alerte-config" hidden>
+      <b>Configuration Supabase requise :</b> renseigne <code>SUPABASE_URL</code> et <code>SUPABASE_ANON_KEY</code> dans <code>HTML-CSS/supabase-config.js</code> (voir le fichier <code>README.md</code>).
+    </div>
+
+    <!-- Je suis… -->
+    <div class="onglets" role="group" aria-label="Type de compte">
+      <button type="button" data-role="employeur" aria-pressed="true">Employeur</button>
+      <button type="button" data-role="etudiant" aria-pressed="false">En recherche d'emploi</button>
+    </div>
+    <!-- Connexion ou création de compte -->
+    <div class="onglets" role="group" aria-label="Action">
+      <button type="button" data-mode="connexion" aria-pressed="true">Connexion</button>
+      <button type="button" data-mode="inscription" aria-pressed="false">Créer un compte</button>
+    </div>
+
+    <form id="formulaire" class="formulaire">
+      <label>Adresse e-mail <input type="email" id="email" autocomplete="email" required></label>
+      <label>Mot de passe <input type="password" id="mdp" required></label>
+      <label id="groupe-confirmation" hidden>Confirmer le mot de passe <input type="password" id="confirmation" autocomplete="new-password"></label>
+      <label class="coche"><input type="checkbox" id="voir">Afficher le mot de passe</label>
+      <label class="coche"><input type="checkbox" id="rester" checked>Rester connecté</label>
+      <p id="message" class="message" role="alert"></p>
+      <button class="btn" id="bouton">Se connecter</button>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../supabase-config.js"></script>
+  <script src="session.js"></script>
+  <script src="connexion.js"></script>
+</body>
+</html>
